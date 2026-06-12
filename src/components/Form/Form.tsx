@@ -3,6 +3,7 @@ import { FormContext, FormContextValue, FormRule } from './FormContext';
 import { useForm } from './useForm';
 import FormItem from './FormItem';
 import styles from './Form.module.css';
+import { useLocale } from '../../LocaleProvider';
 
 export interface FormProps<T extends Record<string, any> = Record<string, any>> {
   initialValues?: Partial<T>;
@@ -32,6 +33,8 @@ function FormInner<T extends Record<string, any>>(
     className,
   } = props;
 
+  const { locale } = useLocale();
+
   const {
     formState,
     registerField,
@@ -43,7 +46,7 @@ function FormInner<T extends Record<string, any>>(
     resetFields,
     validateFields,
     setSubmitting,
-  } = useForm<T>(initialValues);
+  } = useForm<T>(initialValues, locale);
 
   useImperativeHandle(ref, () => ({
     getFieldsValue,

@@ -7,6 +7,7 @@ import DatePickerPanel from './DatePickerPanel';
 import { Input } from '../Input';
 import { CalendarIcon, CloseIcon } from '../Icon';
 import { ZenUIBaseProps } from '../../types';
+import { useLocale } from '../../LocaleProvider';
 
 export interface DatePickerProps extends ZenUIBaseProps {
   value?: string;
@@ -23,7 +24,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
   value,
   defaultValue,
   onChange,
-  placeholder = '请选择日期',
+  placeholder,
   disabled = false,
   allowClear = true,
   disabledDate,
@@ -31,11 +32,13 @@ const DatePicker: React.FC<DatePickerProps> = ({
   className,
   style,
 }) => {
+  const { locale } = useLocale();
+  const finalPlaceholder = placeholder || locale.DatePicker.placeholder;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const { calendarDays, panelTitle, selectDate, goToPrevMonth, goToNextMonth, inputValue } =
+  const { calendarDays, panelMonth, selectDate, goToPrevMonth, goToNextMonth, inputValue } =
     useDatePicker({ value, defaultValue, onChange, disabledDate });
 
   const closePanel = useCallback(() => {
@@ -95,7 +98,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     <div ref={triggerRef} className={`${styles.datePicker} ${className || ''}`} style={style}>
       <Input
         value={inputValue}
-        placeholder={placeholder}
+        placeholder={finalPlaceholder}
         readOnly
         disabled={disabled}
         onClick={() => !disabled && setOpen(true)}
@@ -104,7 +107,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
             {allowClear && inputValue && !disabled && (
               <span
                 role="button"
-                aria-label="清空日期"
+                aria-label={locale.DatePicker.clear}
                 className={styles.clearIcon}
                 onClick={handleClear}
               >
@@ -113,7 +116,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
             )}
             <span
               role="button"
-              aria-label="打开日历"
+              aria-label={locale.code === 'zh-CN' ? '打开日历' : 'Open calendar'}
               className={styles.calendarIcon}
               onClick={() => !disabled && setOpen(!open)}
             >
@@ -137,7 +140,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           >
             <DatePickerPanel
               days={calendarDays}
-              title={panelTitle}
+              panelMonth={panelMonth}
               onPrevMonth={goToPrevMonth}
               onNextMonth={goToNextMonth}
               onSelect={handleSelect}

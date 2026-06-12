@@ -1,13 +1,6 @@
 // src/components/DatePicker/useDatePicker.ts
 import { useState, useCallback, useMemo } from 'react';
-import {
-  getDaysInMonth,
-  getFirstDayOfMonth,
-  formatDate,
-  parseDate,
-  isSameDay,
-  MONTH_NAMES,
-} from './dateUtils';
+import { getDaysInMonth, getFirstDayOfMonth, formatDate, parseDate, isSameDay } from './dateUtils';
 
 export interface UseDatePickerOptions {
   value?: string;
@@ -111,13 +104,8 @@ export function useDatePicker(options: UseDatePickerOptions = {}) {
     setPanelMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
   }, []);
 
-  const panelTitle = useMemo(() => {
-    return `${panelMonth.getFullYear()}年 ${MONTH_NAMES[panelMonth.getMonth()]}`;
-  }, [panelMonth]);
-
   return {
     calendarDays,
-    panelTitle,
     panelMonth,
     currentValue,
     selectedDate,

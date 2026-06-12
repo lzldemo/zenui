@@ -7,7 +7,7 @@ import { useLocale } from '../../LocaleProvider';
 
 export interface DatePickerPanelProps {
   days: CalendarDay[];
-  title: string;
+  panelMonth: Date;
   onPrevMonth: () => void;
   onNextMonth: () => void;
   onSelect: (date: Date) => void;
@@ -16,7 +16,7 @@ export interface DatePickerPanelProps {
 
 const DatePickerPanel: React.FC<DatePickerPanelProps> = ({
   days,
-  title,
+  panelMonth,
   onPrevMonth,
   onNextMonth,
   onSelect,
@@ -26,6 +26,11 @@ const DatePickerPanel: React.FC<DatePickerPanelProps> = ({
   const weekDayNames: string[] = locale.DatePicker.weekDayNamesShort;
   const panelRef = useRef<HTMLDivElement>(null);
   const todayRef = useRef<HTMLButtonElement>(null);
+
+  const panelTitle =
+    locale.code === 'zh-CN'
+      ? `${panelMonth.getFullYear()}年 ${locale.DatePicker.monthNames[panelMonth.getMonth()]}`
+      : `${locale.DatePicker.monthNames[panelMonth.getMonth()]} ${panelMonth.getFullYear()}`;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -73,15 +78,25 @@ const DatePickerPanel: React.FC<DatePickerPanelProps> = ({
       ref={panelRef}
       className={styles.datePickerPanel}
       role="grid"
-      aria-label="日期选择面板"
+      aria-label={locale.code === 'zh-CN' ? '日期选择面板' : 'Date selection panel'}
       onKeyDown={handleKeyDown}
     >
       <div className={styles.panelHeader}>
-        <button type="button" className={styles.monthBtn} onClick={onPrevMonth} aria-label="上个月">
+        <button
+          type="button"
+          className={styles.monthBtn}
+          onClick={onPrevMonth}
+          aria-label={locale.code === 'zh-CN' ? '上个月' : 'Previous month'}
+        >
           <ArrowDownIcon size={16} aria-hidden="true" style={{ transform: 'rotate(90deg)' }} />
         </button>
-        <span className={styles.panelTitle}>{title}</span>
-        <button type="button" className={styles.monthBtn} onClick={onNextMonth} aria-label="下个月">
+        <span className={styles.panelTitle}>{panelTitle}</span>
+        <button
+          type="button"
+          className={styles.monthBtn}
+          onClick={onNextMonth}
+          aria-label={locale.code === 'zh-CN' ? '下个月' : 'Next month'}
+        >
           <ArrowDownIcon size={16} aria-hidden="true" style={{ transform: 'rotate(-90deg)' }} />
         </button>
       </div>
@@ -95,30 +110,43 @@ const DatePickerPanel: React.FC<DatePickerPanelProps> = ({
       </div>
 
       <div className={styles.dayGrid}>
-        {days.map((day, index) => (
-          <button
-            key={`${day.date.toISOString()}-${index}`}
-            type="button"
-            className={`
-              ${styles.dayCell}
-              ${day.isCurrentMonth ? styles['dayCell--currentMonth'] : styles['dayCell--otherMonth']}
-              ${day.isToday ? styles['dayCell--today'] : ''}
-              ${day.isSelected ? styles['dayCell--selected'] : ''}
-              ${day.isDisabled ? styles['dayCell--disabled'] : ''}
-            `
-              .trim()
-              .replace(/\s+/g, ' ')}
-            data-day-index={index}
-            ref={day.isToday ? todayRef : undefined}
-            onClick={() => !day.isDisabled && onSelect(day.date)}
-            disabled={day.isDisabled}
-            aria-label={`${day.date.getFullYear()}年${day.date.getMonth() + 1}月${day.day}日${day.isToday ? '，今天' : ''}${day.isSelected ? '，已选中' : ''}`}
-            aria-selected={day.isSelected}
-            tabIndex={day.isToday ? 0 : -1}
-          >
-            <span className={styles.dayNumber}>{day.day}</span>
-          </button>
-        ))}
+        {days.map((day, index) => {
+          const year = day.date.getFullYear();
+          const month = day.date.getMonth();
+          const dateNum = day.day;
+          const monthName = locale.DatePicker.monthNames[month];
+          const todaySuffix = day.isToday ? (locale.code === 'zh-CN' ? '，今天' : ', today') : '';
+          const selectedSuffix = day.isSelected ? (locale.code === 'zh-CN' ? '，已选中' : ', selected') : '';
+          const ariaLabel =
+            locale.code === 'zh-CN'
+              ? `${year}年${month + 1}月${dateNum}日${todaySuffix}${selectedSuffix}`
+              : `${monthName} ${dateNum}, ${year}${todaySuffix}${selectedSuffix}`;
+
+          return (
+            <button
+              key={`${day.date.toISOString()}-${index}`}
+              type="button"
+              className={`
+                ${styles.dayCell}
+                ${day.isCurrentMonth ? styles['dayCell--currentMonth'] : styles['dayCell--otherMonth']}
+                ${day.isToday ? styles['dayCell--today'] : ''}
+                ${day.isSelected ? styles['dayCell--selected'] : ''}
+                ${day.isDisabled ? styles['dayCell--disabled'] : ''}
+              `
+                .trim()
+                .replace(/\s+/g, ' ')}
+              data-day-index={index}
+              ref={day.isToday ? todayRef : undefined}
+              onClick={() => !day.isDisabled && onSelect(day.date)}
+              disabled={day.isDisabled}
+              aria-label={ariaLabel}
+              aria-selected={day.isSelected}
+              tabIndex={day.isToday ? 0 : -1}
+            >
+              <span className={styles.dayNumber}>{day.day}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

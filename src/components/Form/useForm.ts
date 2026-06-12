@@ -1,8 +1,9 @@
 import { useState, useCallback, useRef } from 'react';
 import { FormState, FieldState, FormRule } from './FormContext';
 import { validateField, validateAllFields } from './validate';
+import { ZenUILocale } from '../../locales/types';
 
-export function useForm<T extends Record<string, any>>(initialValues?: Partial<T>) {
+export function useForm<T extends Record<string, any>>(initialValues?: Partial<T>, locale?: ZenUILocale) {
   const [formState, setFormState] = useState<FormState<T>>({
     fields: {} as Record<keyof T, FieldState>,
     submitting: false,
@@ -49,7 +50,7 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
     setFormState((prev) => {
       const currentField = prev.fields[name];
       const error = currentField?.touched
-        ? validateField(value, rules, getCurrentFormValues(prev))
+        ? validateField(value, rules, getCurrentFormValues(prev), locale)
         : undefined;
 
       return {
@@ -65,7 +66,7 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
         },
       };
     });
-  }, []);
+  }, [locale]);
 
   const getCurrentFormValues = useCallback((state: FormState<T>): T => {
     const values: any = {};
@@ -84,7 +85,7 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
         if (!currentField) return prev;
 
         const error = touched
-          ? validateField(currentField.value, rules, getCurrentFormValues(prev))
+          ? validateField(currentField.value, rules, getCurrentFormValues(prev), locale)
           : undefined;
 
         return {
@@ -100,7 +101,7 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
         };
       });
     },
-    [getCurrentFormValues]
+    [getCurrentFormValues, locale]
   );
 
   const getFieldError = useCallback(
@@ -142,7 +143,7 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
       };
     }
 
-    const errors = validateAllFields(fieldData as any, formValues);
+    const errors = validateAllFields(fieldData as any, formValues, locale);
 
     setFormState((prev) => {
       const newFields = { ...prev.fields };
@@ -164,7 +165,7 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
     }
 
     return formValues;
-  }, [formState, getCurrentFormValues]);
+  }, [formState, getCurrentFormValues, locale]);
 
   const setSubmitting = useCallback((submitting: boolean) => {
     setFormState((prev) => ({
