@@ -1,5 +1,5 @@
 // src/LocaleProvider.tsx
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { ZenUILocale } from './locales/types';
 import { zhCN, enUS } from './locales';
 
@@ -68,25 +68,37 @@ export interface LocaleProviderProps {
  * - 与 ThemeProvider 分离，关注点单一。
  * - 自动设置 document.dir 属性，与 RTL 布局联动。
  * - 提供 isRTL 和 direction 供组件内部使用。
+ * - 使用独立的 locale state 确保 localeCode 变化时强制重渲染。
  */
 const LocaleProvider: React.FC<LocaleProviderProps> = ({
   locale: localeCode = 'zh-CN',
   children,
 }) => {
-  const locale = localeMap[localeCode];
-  const isRTL = RTL_LOCALES.includes(localeCode);
+  // 使用独立 state 确保 locale 变化时强制重渲染
+  const [localeState, setLocaleState] = useState<LocaleCode>(() => localeCode);
+
+  // 同步外部 locale prop 到内部 state
+  React.useEffect(() => {
+    setLocaleState(localeCode);
+  }, [localeCode]);
+
+  const locale = localeMap[localeState];
+  const isRTL = RTL_LOCALES.includes(localeState);
   const direction = isRTL ? 'rtl' : 'ltr';
 
   // 同步 document.dir（影响浏览器原生行为，如滚动条位置）
   React.useEffect(() => {
     document.documentElement.dir = direction;
-    document.documentElement.lang = localeCode;
-  }, [direction, localeCode]);
+    document.documentElement.lang = localeState;
+  }, [direction, localeState]);
 
-  const contextValue = useMemo<LocaleContextValue>(
-    () => ({ locale, localeCode, isRTL, direction }),
-    [locale, localeCode, isRTL, direction]
-  );
+  // 直接返回新对象，确保每次 locale 变化时触发重渲染
+  const contextValue: LocaleContextValue = {
+    locale,
+    localeCode: localeState,
+    isRTL,
+    direction,
+  };
 
   return <LocaleContext.Provider value={contextValue}>{children}</LocaleContext.Provider>;
 };
