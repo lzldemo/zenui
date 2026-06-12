@@ -129,3 +129,61 @@ export const CustomWidth: Story = {
     );
   },
 };
+
+// ========== 国际化演示 ==========
+export const I18nDemo: Story = {
+  name: '🌍 国际化',
+  render: () => {
+    const [open, setOpen] = useState(false);
+    return (
+      <div>
+        <Button onClick={() => setOpen(true)}>打开对话框</Button>
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="国际化演示"
+          footer={
+            <>
+              <Button variant="outline" onClick={() => setOpen(false)}>取消</Button>
+              <Button onClick={() => setOpen(false)}>确认</Button>
+            </>
+          }
+        >
+          <p>这个对话框的关闭按钮使用了语言包中的文本。</p>
+          <p>切换语言后，用屏幕阅读器检查关闭按钮的标签。</p>
+        </Modal>
+      </div>
+    );
+  },
+};
+
+// ========== RTL 布局演示 ==========
+export const RTLDemo: Story = {
+  name: '🔤 RTL 布局',
+  render: () => {
+    const [open, setOpen] = useState(false);
+    return (
+      <div>
+        <Button onClick={() => setOpen(true)}>打开对话框</Button>
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="RTL 布局演示"
+          footer={
+            <>
+              <Button variant="outline" onClick={() => setOpen(false)}>取消</Button>
+              <Button onClick={() => setOpen(false)}>确认</Button>
+            </>
+          }
+        >
+          <p>切换 RTL 后观察：</p>
+          <ul>
+            <li>关闭按钮位置（通过 inset-inline-end 自动翻转）</li>
+            <li>对话框内文字的对齐方向</li>
+            <li>底部按钮顺序的视觉方向</li>
+          </ul>
+        </Modal>
+      </div>
+    );
+  },
+};

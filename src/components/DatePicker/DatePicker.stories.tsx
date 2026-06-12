@@ -140,3 +140,41 @@ export const MultiplePickers: Story = {
     );
   },
 };
+
+// ========== 国际化演示 ==========
+export const I18nDemo: Story = {
+  name: '🌍 国际化',
+  render: () => {
+    const [date, setDate] = useState('');
+    return (
+      <div>
+        <DatePicker onChange={setDate} value={date} />
+        <p style={{ marginTop: 12, fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+          选中: {date || '未选择'}
+        </p>
+        <p style={{ marginTop: 16, fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+          💡 提示：打开日历面板，切换语言后观察月份名称和星期名称的变化。
+          中文显示「一月」「周一」，英文显示「January」「Mo」。
+        </p>
+      </div>
+    );
+  },
+};
+
+// ========== RTL 布局演示 ==========
+export const RTLDemo: Story = {
+  name: '🔤 RTL 布局',
+  render: () => (
+    <div>
+      <DatePicker placeholder="请选择日期" />
+      <p style={{ marginTop: 16, fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        💡 提示：打开日历面板，切换 RTL 后观察：
+      </p>
+      <ul style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        <li>日历面板的月份切换箭头方向翻转</li>
+        <li>周几表头顺序的镜像排列（由 dir 属性控制）</li>
+        <li>日期网格从右到左排列</li>
+      </ul>
+    </div>
+  ),
+};

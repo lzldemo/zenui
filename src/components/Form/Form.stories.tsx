@@ -189,3 +189,89 @@ export const WithRef: Story = {
     );
   },
 };
+
+// ========== 国际化演示 ==========
+export const I18nDemo: Story = {
+  name: '🌍 国际化',
+  render: () => {
+    const onFinish = (values: { name: string; email: string }) => {
+      console.log('Form values:', values);
+    };
+
+    return (
+      <div style={{ maxWidth: 400 }}>
+        <Form
+          initialValues={{ name: '', email: '' }}
+          onFinish={onFinish}
+        >
+          <Form.Item
+            name="name"
+            label="姓名"
+            rules={[{ required: true, message: '此项为必填' }]}
+          >
+            <Input placeholder="请输入姓名" />
+          </Form.Item>
+
+          <Form.Item
+            name="email"
+            label="邮箱"
+            rules={[
+              { required: true, message: '此项为必填' },
+              { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: '请输入有效的邮箱' },
+            ]}
+          >
+            <Input placeholder="请输入邮箱" />
+          </Form.Item>
+
+          <Form.Item name="submit">
+            <div style={{ display: 'flex', gap: 12 }}>
+              <Button type="submit">提交</Button>
+              <Button type="button" variant="outline">重置</Button>
+            </div>
+          </Form.Item>
+        </Form>
+        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)', marginTop: 16 }}>
+          💡 提示：不填任何内容直接点提交，观察错误提示的中英文变化。
+        </p>
+      </div>
+    );
+  },
+};
+
+// ========== RTL 布局演示 ==========
+export const RTLDemo: Story = {
+  name: '🔤 RTL 布局',
+  render: () => {
+    const onFinish = (values: { name: string; email: string }) => {
+      console.log('Form values:', values);
+    };
+
+    return (
+      <div style={{ maxWidth: 500 }}>
+        <Form
+          layout="horizontal"
+          initialValues={{ name: '', email: '' }}
+          onFinish={onFinish}
+        >
+          <Form.Item
+            name="name"
+            label="姓名"
+            rules={[{ required: true }]}
+          >
+            <Input placeholder="请输入姓名" />
+          </Form.Item>
+          <Form.Item
+            name="email"
+            label="邮箱"
+            rules={[{ required: true }]}
+          >
+            <Input placeholder="请输入邮箱" />
+          </Form.Item>
+        </Form>
+        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)', marginTop: 16 }}>
+          💡 提示：horizontal 布局下，切换 RTL 后 label 与输入框对齐方式自动翻转（text-align: end）。
+        </p>
+      </div>
+    );
+  },
+};

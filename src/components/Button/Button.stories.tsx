@@ -88,3 +88,39 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+// ========== 国际化演示 ==========
+export const I18nDemo: Story = {
+  name: '🌍 国际化',
+  render: () => (
+    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+        <Button loading>提交</Button>
+        <span style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+          ← 加载文本跟随语言变化
+        </span>
+      </div>
+      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        💡 提示：在顶部工具栏的「语言 / Language」菜单中切换中英文，观察按钮加载态下屏幕阅读器可读文本的变化。
+      </p>
+    </div>
+  ),
+};
+
+// ========== RTL 布局演示 ==========
+export const RTLDemo: Story = {
+  name: '🔤 RTL 布局',
+  render: () => (
+    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <Button icon={<SearchIcon aria-hidden="true" />}>搜索</Button>
+        <Button variant="outline" icon={<SearchIcon aria-hidden="true" />}>
+          下拉菜单
+        </Button>
+      </div>
+      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        💡 提示：在顶部工具栏的「文本方向 / Direction」中切换为 RTL，观察图标位置自动镜像到文字右侧（逻辑属性 margin-inline-end 自动翻转）。
+      </p>
+    </div>
+  ),
+};
