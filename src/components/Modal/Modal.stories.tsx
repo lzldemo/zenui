@@ -24,58 +24,72 @@ const meta: Meta<typeof Modal> = {
 export default meta;
 type Story = StoryObj<typeof Modal>;
 
+// ========== 所有 story 使用内部组件，统一通过 useLocale 获取文本 ==========
+
+const DefaultInner: React.FC = () => {
+  const { locale } = useLocale();
+  const [open, setOpen] = useState(false);
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>{isZh ? '打开对话框' : 'Open Modal'}</Button>
+      <Modal {...(isZh ? { title: '对话框' } : {})} open={open} onClose={() => setOpen(false)}>
+        <p>{isZh ? '这是一个对话框。点击外部或按 Escape 键关闭。' : 'This is a modal dialog. Click outside or press Escape to close.'}</p>
+      </Modal>
+    </>
+  );
+};
+
 export const Default: Story = {
-  render: (args) => {
-    const [open, setOpen] = useState(false);
-    return (
-      <>
-        <Button onClick={() => setOpen(true)}>Open Modal</Button>
-        <Modal {...args} open={open} onClose={() => setOpen(false)} title="Modal">
-          <p>This is a modal dialog. Click outside or press Escape to close.</p>
-        </Modal>
-      </>
-    );
-  },
+  render: () => <DefaultInner />,
+};
+
+const WithFooterInner: React.FC = () => {
+  const { locale } = useLocale();
+  const [open, setOpen] = useState(false);
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>{isZh ? '打开对话框' : 'Open Modal'}</Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={isZh ? '确认操作' : 'Confirm action'}
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setOpen(false)}>
+              {locale.Modal.cancel}
+            </Button>
+            <Button onClick={() => setOpen(false)}>{locale.Modal.confirm}</Button>
+          </>
+        }
+      >
+        <p>{isZh ? '确定要执行此操作吗？' : 'Are you sure you want to perform this action?'}</p>
+      </Modal>
+    </>
+  );
 };
 
 export const WithFooter: Story = {
-  render: () => {
-    const [open, setOpen] = useState(false);
-    return (
-      <>
-        <Button onClick={() => setOpen(true)}>Open Modal</Button>
-        <Modal
-          open={open}
-          onClose={() => setOpen(false)}
-          title="Confirm action"
-          footer={
-            <>
-              <Button variant="outline" onClick={() => setOpen(false)}>
-                Cancel
-              </Button>
-              <Button onClick={() => setOpen(false)}>Confirm</Button>
-            </>
-          }
-        >
-          <p>Are you sure you want to perform this action?</p>
-        </Modal>
-      </>
-    );
-  },
+  render: () => <WithFooterInner />,
+};
+
+const WithoutTitleInner: React.FC = () => {
+  const { locale } = useLocale();
+  const [open, setOpen] = useState(false);
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>{isZh ? '打开对话框' : 'Open Modal'}</Button>
+      <Modal open={open} onClose={() => setOpen(false)}>
+        <p>{isZh ? '无标题对话框，适用于快速提示或通知。' : 'A modal without a title. Good for quick prompts or notifications.'}</p>
+      </Modal>
+    </>
+  );
 };
 
 export const WithoutTitle: Story = {
-  render: () => {
-    const [open, setOpen] = useState(false);
-    return (
-      <>
-        <Button onClick={() => setOpen(true)}>Open Modal</Button>
-        <Modal open={open} onClose={() => setOpen(false)}>
-          <p>A modal without a title. Good for quick prompts or notifications.</p>
-        </Modal>
-      </>
-    );
-  },
+  render: () => <WithoutTitleInner />,
 };
 
 // ========== 国际化演示 ==========

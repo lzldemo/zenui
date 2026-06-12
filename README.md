@@ -25,13 +25,22 @@
 npm install @deda/zenui react react-dom
 
 # 引入组件和样式
-import { ThemeProvider, Button } from '@deda/zenui';
+import { ThemeProvider, LocaleProvider, Button, zhCN, enUS } from '@deda/zenui';
 import '@deda/zenui/style.css';
 
-# 使用
-<ThemeProvider>
-  <Button variant="primary">Hello ZenUI</Button>
+# 使用（主题 + 国际化 + RTL 一键生效）
+<ThemeProvider theme="dark">
+  <LocaleProvider locale={zhCN}>
+    <Button variant="primary">提交</Button>
+  </LocaleProvider>
 </ThemeProvider>
+
+# 自定义组件内读取当前语言
+import { useLocale } from '@deda/zenui';
+function MyForm() {
+  const { locale, setLocale } = useLocale();
+  return <input placeholder={locale.Input.placeholder} />;
+}
 ```
 
 ## 组件清单
@@ -73,6 +82,23 @@ import '@deda/zenui/style.css';
 ### 3. 主题系统
 
 基于 CSS Variables 的零重渲染主题切换，`data-theme` 属性控制，支持亮色/暗色一键切换，Storybook 工具栏直接演示。
+
+### 4. 国际化系统 (i18n)
+
+```
+语言包 (zh-CN / en-US)  →  LocaleProvider (Context)  →  useLocale() Hook  →  组件消费
+     文本键值对                 顶层注入                 任意层级读取               locale.Button.xxx
+```
+
+- **按组件划分命名空间**：`locale.common` / `locale.Button` / `locale.Input` / `locale.Modal` / `locale.Form` / `locale.Table` / `locale.DatePicker`
+- **类型安全**：`ZenUILocale` 接口约束所有语言包结构一致
+- **实时切换**：`setLocale()` 触发整棵子树重渲染，无需刷新页面
+
+### 5. RTL 布局支持
+
+- **CSS 逻辑属性**：`inset-inline-start` / `margin-inline-start` / `padding-inline-start` 自动镜像
+- **自动切换**：语言包 `locale.code === 'zh-CN' → LTR，`'ar'` 等 RTL 语言代码自动翻转
+- **Storybook 实时演示**：工具栏 LTR/RTL 切换，所有组件实时响应布局方向
 
 ## 工程化体系
 
@@ -124,7 +150,9 @@ pnpm check:all
 | 指标 | 数值 |
 | --- | --- |
 | 组件数量 | 7 个（基础 ×3 + 复合 ×2 + 扩展 ×1） |
-| 自定义 Hooks | 4 个（useForm、useFocusTrap、useLockScroll、useDatePicker） |
+| 自定义 Hooks | 5 个（useForm、useFocusTrap、useLockScroll、useDatePicker、useLocale） |
+| 语言包 | 2 套（简体中文 / 英文） |
+| RTL 支持 | ✅ CSS 逻辑属性自动镜像 |
 | TypeScript 严格模式 | ✅ 零 any |
 | 测试用例 | 核心逻辑全覆盖 |
 | 无障碍 | WAI-ARIA 合规 |

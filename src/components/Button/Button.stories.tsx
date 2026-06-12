@@ -32,63 +32,99 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
+const DefaultInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return <Button>{isZh ? '按钮' : 'Button'}</Button>;
+};
+
 export const Default: Story = {
-  args: {
-    children: 'Button',
-  },
+  render: () => <DefaultInner />,
+};
+
+const VariantsInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+      <Button variant="primary">{isZh ? '主要' : 'Primary'}</Button>
+      <Button variant="secondary">{isZh ? '次要' : 'Secondary'}</Button>
+      <Button variant="outline">{isZh ? '轮廓' : 'Outline'}</Button>
+      <Button variant="ghost">{isZh ? '幽灵' : 'Ghost'}</Button>
+      <Button variant="danger">{isZh ? '危险' : 'Danger'}</Button>
+    </div>
+  );
 };
 
 export const Variants: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-      <Button variant="primary">Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="danger">Danger</Button>
+  render: () => <VariantsInner />,
+};
+
+const SizesInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <Button size="sm">{isZh ? '小号' : 'Small'}</Button>
+      <Button size="md">{isZh ? '中号' : 'Medium'}</Button>
+      <Button size="lg">{isZh ? '大号' : 'Large'}</Button>
     </div>
-  ),
+  );
 };
 
 export const Sizes: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
+  render: () => <SizesInner />,
+};
+
+const WithIconInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  const searchText = isZh ? '搜索' : 'Search';
+  return (
+    <div style={{ display: 'flex', gap: '12px' }}>
+      <Button icon={<SearchIcon aria-hidden="true" />}>{searchText}</Button>
+      <Button variant="outline" icon={<SearchIcon aria-hidden="true" />} aria-label={searchText} />
     </div>
-  ),
+  );
 };
 
 export const WithIcon: Story = {
-  render: () => (
+  render: () => <WithIconInner />,
+};
+
+const LoadingInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
     <div style={{ display: 'flex', gap: '12px' }}>
-      <Button icon={<SearchIcon aria-hidden="true" />}>Search</Button>
-      <Button variant="outline" icon={<SearchIcon aria-hidden="true" />} aria-label="Search" />
+      <Button loading>{isZh ? '加载中' : 'Loading'}</Button>
+      <Button loading variant="outline">
+        {isZh ? '保存中' : 'Saving'}
+      </Button>
     </div>
-  ),
+  );
 };
 
 export const Loading: Story = {
-  render: () => (
+  render: () => <LoadingInner />,
+};
+
+const DisabledInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  const disabledText = isZh ? '已禁用' : 'Disabled';
+  return (
     <div style={{ display: 'flex', gap: '12px' }}>
-      <Button loading>Loading</Button>
-      <Button loading variant="outline">
-        Saving
+      <Button disabled>{disabledText}</Button>
+      <Button disabled variant="danger">
+        {disabledText}
       </Button>
     </div>
-  ),
+  );
 };
 
 export const Disabled: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '12px' }}>
-      <Button disabled>Disabled</Button>
-      <Button disabled variant="danger">
-        Disabled
-      </Button>
-    </div>
-  ),
+  render: () => <DisabledInner />,
 };
 
 // ========== 国际化演示 ==========

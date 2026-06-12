@@ -5,6 +5,43 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-06-12
+
+### Added
+
+- **国际化系统 (i18n)**:
+  - `src/LocaleProvider.tsx` — Context + Hook 架构，提供 `LocaleProvider` 和 `useLocale()` API
+  - `src/locales/types.ts` — `ZenUILocale` 接口，按组件划分命名空间（common / Button / Input / Modal / Form / Table / DatePicker）
+  - `src/locales/zh-CN.ts` — 简体中文语言包
+  - `src/locales/en-US.ts` — 英文语言包
+  - `src/locales/index.ts` — 语言包统一导出
+- **RTL 布局支持**: CSS 逻辑属性（`inset-inline-start` / `margin-inline-start` 等），随语言代码自动切换文本方向
+- **Storybook 工具栏集成**: 语言切换 (zh-CN ↔ en-US)、文本方向切换 (LTR ↔ RTL) 实时响应所有组件 story
+- **组件内部 i18n 消费**:
+  - `Button.tsx` — `locale.Button.loadingText` 作为屏幕阅读器 loading 文本
+  - `Input.tsx` — `locale.Input.placeholder` / `locale.Input.clear` / `locale.Input.labelSearch` 等
+  - `Modal.tsx` — `locale.Modal.closeButtonAriaLabel` 作为关闭按钮 aria-label
+  - `DatePicker.tsx` — `locale.DatePicker.placeholder` / `locale.DatePicker.clear` / `locale.DatePicker.today` / 月份/星期名称
+
+### Changed
+
+- **Storybook 文档 i18n 改造**（全部改为"内部命名组件 + useLocale()"模式，确保 context 传播生效）:
+  - `Button.stories.tsx` — Default / Variants / Sizes / WithIcon / Loading / Disabled / I18nDemo / RTLDemo
+  - `Input.stories.tsx` — Variants / Sizes / WithPrefixSuffix / WithAddon / ErrorState / DisabledAndReadOnly / HelperText / Block / I18nDemo / RTLDemo
+  - `Form.stories.tsx` — Default / Horizontal / I18nDemo / RTLDemo
+  - `Modal.stories.tsx` — Default / WithFooter / WithoutTitle / I18nDemo / RTLDemo
+  - `DatePicker.stories.tsx` — MultiplePickers / ControlledMode / DisabledWeekends / I18nDemo / RTLDemo
+- **LocaleProvider 修复**: 使用 `useState` + `useEffect` 替代 `useMemo`，确保 locale 变化时子树正确重渲染
+- **package.json**: Version `0.3.0` → `0.4.0`
+
+### Fixed
+
+- 修复 story render 函数中匿名调用 `useLocale()` 导致 context 传播失效、语言切换无响应的问题
+- 修复 Form story 缩进错位及 `</Form>` 闭合顺序错误
+- 修复 DatePicker 在语言切换时 input 文本不跟随变化的问题
+
+---
+
 ## [0.3.0] - 2026-06-12
 
 ### Added
