@@ -33,11 +33,22 @@ export interface ZenUILocale {
     clear: string;
     showPassword: string;
     hidePassword: string;
+    placeholder: string;
+    labelSearch: string;
+    labelPassword: string;
+    contentClearable: string;
   };
 
   /** Modal 组件 */
   Modal: {
     closeButtonAriaLabel: string;
+    title: string;
+    cancel: string;
+    confirm: string;
+    bodyI18n: string;
+    bodyAriaLabel: string;
+    rtlTitle: string;
+    rtlBody: string;
   };
 
   /** Form 组件 */
@@ -46,6 +57,14 @@ export interface ZenUILocale {
     required: string;
     validating: string;
     submitFailed: string;
+    labelName: string;
+    labelEmail: string;
+    placeholderName: string;
+    placeholderEmail: string;
+    submit: string;
+    reset: string;
+    i18nHint: string;
+    rtlHint: string;
   };
 
   /** Table 组件 */

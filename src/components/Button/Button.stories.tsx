@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import React from 'react';
 import { Button } from './index';
 import { SearchIcon } from '../Icon/index';
 import { useLocale } from '../../LocaleProvider';
@@ -91,49 +92,59 @@ export const Disabled: Story = {
 };
 
 // ========== 国际化演示 ==========
+const I18nDemoInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+        <Button loading>{locale.common.submit}</Button>
+        <span style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+          ← {isZh ? '按钮内文本和屏幕阅读器的 loading 文本都随语言变化' : 'both the button text and the screen-reader loading text change with locale'}
+        </span>
+      </div>
+      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+        <Button variant="outline">{locale.common.cancel}</Button>
+        <Button variant="danger">{locale.common.submit}</Button>
+      </div>
+      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        {isZh
+          ? '💡 提示：切换顶部工具栏的语言，观察按钮文字和提交/取消文本的变化。'
+          : '💡 Tip: Switch language in the top toolbar. Observe how the button text and submit/cancel labels change.'}
+      </p>
+    </div>
+  );
+};
+
 export const I18nDemo: Story = {
   name: '🌍 国际化',
-  render: () => {
-    const { locale } = useLocale();
-    const isZh = locale.code === 'zh-CN';
-    return (
-      <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-          <Button loading>{isZh ? '提交' : 'Submit'}</Button>
-          <span style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-            ← {isZh ? '加载文本跟随语言变化' : 'loading text follows locale change'}
-          </span>
-        </div>
-        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-          {isZh
-            ? '💡 提示：在顶部工具栏切换语言，观察按钮加载态下屏幕阅读器可读文本的变化。'
-            : '💡 Tip: Switch language in the top toolbar, observe the screen-reader text change in the loading state.'}
-        </p>
-      </div>
-    );
-  },
+  render: () => <I18nDemoInner />,
 };
 
 // ========== RTL 布局演示 ==========
+const RTLDemoInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <Button icon={<SearchIcon aria-hidden="true" />}>
+          {isZh ? '搜索' : 'Search'}
+        </Button>
+        <Button variant="outline" icon={<SearchIcon aria-hidden="true" />}>
+          {isZh ? '下拉菜单' : 'Dropdown'}
+        </Button>
+      </div>
+      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        {isZh
+          ? '💡 提示：切换顶部工具栏的文本方向为 RTL，观察图标位置自动镜像到文字右侧。'
+          : '💡 Tip: Switch text direction to RTL in the top toolbar. The icon automatically mirrors to the right of the text.'}
+      </p>
+    </div>
+  );
+};
+
 export const RTLDemo: Story = {
   name: '🔤 RTL 布局',
-  render: () => {
-    const { locale } = useLocale();
-    const isZh = locale.code === 'zh-CN';
-    return (
-      <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <Button icon={<SearchIcon aria-hidden="true" />}>{isZh ? '搜索' : 'Search'}</Button>
-          <Button variant="outline" icon={<SearchIcon aria-hidden="true" />}>
-            {isZh ? '下拉菜单' : 'Dropdown'}
-          </Button>
-        </div>
-        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-          {isZh
-            ? '💡 提示：切换为 RTL，观察图标位置自动镜像到文字右侧。'
-            : '💡 Tip: Switch to RTL, the icon automatically mirrors to the right of the text.'}
-        </p>
-      </div>
-    );
-  },
+  render: () => <RTLDemoInner />,
 };

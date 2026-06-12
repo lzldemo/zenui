@@ -22,10 +22,21 @@ const zhCN: ZenUILocale = {
     clear: '清空',
     showPassword: '显示密码',
     hidePassword: '隐藏密码',
+    placeholder: '请输入内容',
+    labelSearch: '搜索框（带清空按钮）',
+    labelPassword: '密码框',
+    contentClearable: '可清空的内容',
   },
 
   Modal: {
     closeButtonAriaLabel: '关闭对话框',
+    title: '国际化演示',
+    cancel: '取消',
+    confirm: '确认',
+    bodyI18n: '这个对话框的标题、按钮文字、关闭按钮的 aria-label 都来自语言包。',
+    bodyAriaLabel: '切换语言后，使用屏幕阅读器检查关闭按钮的标签。',
+    rtlTitle: 'RTL 布局演示',
+    rtlBody: '切换为 RTL 后，关闭按钮从右上角移到左上角，对话框内的文字和按钮布局从右到左。',
   },
 
   Form: {
@@ -33,6 +44,14 @@ const zhCN: ZenUILocale = {
     required: '此项为必填',
     validating: '校验中...',
     submitFailed: '表单提交失败，请检查错误信息',
+    labelName: '姓名',
+    labelEmail: '邮箱',
+    placeholderName: '请输入姓名',
+    placeholderEmail: '请输入邮箱',
+    submit: '提交',
+    reset: '重置',
+    i18nHint: '提示：不填任何内容直接点提交，观察错误提示的中英文变化。同时切换语言查看 label、placeholder、按钮文字的变化。',
+    rtlHint: '提示：horizontal 布局下，切换 RTL 后 label 与输入框对齐方式自动翻转。',
   },
 
   Table: {

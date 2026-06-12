@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import React from 'react';
 import { Input } from './index';
 import { SearchIcon, CloseIcon, EyeIcon } from '../Icon/index';
 import { useLocale } from '../../LocaleProvider';
@@ -127,67 +128,67 @@ export const Block: Story = {
 };
 
 // ========== 国际化演示 ==========
+const I18nDemoInner: React.FC = () => {
+  const { locale } = useLocale();
+  return (
+    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+      <Input
+        label={locale.Input.labelSearch}
+        defaultValue={locale.Input.contentClearable}
+        prefix={<SearchIcon aria-hidden="true" size={16} />}
+        suffix={
+          <CloseIcon
+            aria-label={locale.Input.clear}
+            size={16}
+            style={{ cursor: 'pointer' }}
+          />
+        }
+      />
+      <Input
+        label={locale.Input.labelPassword}
+        type="password"
+        defaultValue="password123"
+        suffix={<EyeIcon aria-label={locale.Input.showPassword} size={16} style={{ cursor: 'pointer' }} />}
+      />
+      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        {locale.code === 'zh-CN'
+          ? '💡 提示：切换顶部工具栏的语言，观察 label、placeholder、aria-label 的变化。'
+          : '💡 Tip: Switch language in the top toolbar, observe how labels, placeholders and aria-labels update.'}
+      </p>
+    </div>
+  );
+};
+
 export const I18nDemo: Story = {
   name: '🌍 国际化',
-  render: () => {
-    const { locale } = useLocale();
-    const isZh = locale.code === 'zh-CN';
-    return (
-      <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
-        <Input
-          label={isZh ? '搜索框（带清空按钮）' : 'Search box (with clear)'}
-          defaultValue={isZh ? '可清空的内容' : 'Clearable content'}
-          prefix={<SearchIcon aria-hidden="true" size={16} />}
-          suffix={
-            <CloseIcon
-              aria-label={isZh ? '清空' : 'Clear'}
-              size={16}
-              style={{ cursor: 'pointer' }}
-            />
-          }
-        />
-        <Input
-          label={isZh ? '密码框' : 'Password'}
-          type="password"
-          defaultValue="password123"
-          suffix={<EyeIcon aria-label={isZh ? '显示密码' : 'Show password'} size={16} style={{ cursor: 'pointer' }} />}
-        />
-        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-          {isZh
-            ? '💡 提示：切换语言后，使用屏幕阅读器检查清空按钮和密码切换按钮的 aria-label。'
-            : '💡 Tip: Switch language, then use a screen reader to check aria-labels of clear and password-toggle buttons.'}
-        </p>
-      </div>
-    );
-  },
+  render: () => <I18nDemoInner />,
 };
 
 // ========== RTL 布局演示 ==========
+const RTLDemoInner: React.FC = () => {
+  const { locale } = useLocale();
+  return (
+    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+      <Input
+        label={locale.code === 'zh-CN' ? '带前后图标' : 'With prefix & suffix icons'}
+        prefix={<SearchIcon aria-hidden="true" size={16} />}
+        suffix={<CloseIcon aria-label={locale.Input.clear} size={16} style={{ cursor: 'pointer' }} />}
+      />
+      <Input
+        label={locale.code === 'zh-CN' ? '网址（带 addon）' : 'URL (with addon)'}
+        addonBefore="https://"
+        addonAfter=".com"
+      />
+      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+        {locale.code === 'zh-CN'
+          ? '💡 提示：切换顶部工具栏的文本方向为 RTL，观察 prefix 图标跑到右侧，suffix 图标跑到左侧，addon 位置也互换。'
+          : '💡 Tip: Switch text direction to RTL in the top toolbar. The prefix icon moves to the right, the suffix icon moves to the left, and addon positions swap too.'}
+      </p>
+    </div>
+  );
+};
+
 export const RTLDemo: Story = {
   name: '🔤 RTL 布局',
-  render: () => {
-    const { locale } = useLocale();
-    const isZh = locale.code === 'zh-CN';
-    return (
-      <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
-        <Input
-          label={isZh ? '带前后图标' : 'With prefix & suffix icons'}
-          placeholder={isZh ? '请输入关键词' : 'Enter keywords'}
-          prefix={<SearchIcon aria-hidden="true" size={16} />}
-          suffix={<CloseIcon aria-label={isZh ? '清空' : 'Clear'} size={16} style={{ cursor: 'pointer' }} />}
-        />
-        <Input
-          label={isZh ? '网址（带 addon）' : 'URL (with addon)'}
-          addonBefore="https://"
-          addonAfter=".com"
-          placeholder={isZh ? '你的网站' : 'your-site'}
-        />
-        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-          {isZh
-            ? '💡 提示：切换 RTL 后，搜索图标跑到右侧，清空按钮跑到左侧。addon 的位置也互换。'
-            : '💡 Tip: Switch to RTL, the search icon moves to the right and clear button to the left. Addon positions swap too.'}
-        </p>
-      </div>
-    );
-  },
+  render: () => <RTLDemoInner />,
 };

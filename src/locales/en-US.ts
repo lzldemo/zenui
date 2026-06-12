@@ -22,10 +22,21 @@ const enUS: ZenUILocale = {
     clear: 'Clear',
     showPassword: 'Show password',
     hidePassword: 'Hide password',
+    placeholder: 'Enter text...',
+    labelSearch: 'Search (with clear button)',
+    labelPassword: 'Password',
+    contentClearable: 'Clearable content',
   },
 
   Modal: {
     closeButtonAriaLabel: 'Close dialog',
+    title: 'I18n demo',
+    cancel: 'Cancel',
+    confirm: 'Confirm',
+    bodyI18n: 'The title, button labels, and close button aria-label of this dialog all come from the locale.',
+    bodyAriaLabel: 'Switch language, then use a screen reader to check the close button label.',
+    rtlTitle: 'RTL layout demo',
+    rtlBody: 'After switching to RTL, the close button moves from the top right to the top left, and text and button layout flows from right to left.',
   },
 
   Form: {
@@ -33,6 +44,14 @@ const enUS: ZenUILocale = {
     required: 'This field is required',
     validating: 'Validating...',
     submitFailed: 'Form submission failed, please check errors',
+    labelName: 'Name',
+    labelEmail: 'Email',
+    placeholderName: 'Enter your name',
+    placeholderEmail: 'Enter your email',
+    submit: 'Submit',
+    reset: 'Reset',
+    i18nHint: 'Tip: Submit without filling anything, observe the error messages change with language. Also watch labels, placeholders, and button text update when you switch language.',
+    rtlHint: 'Tip: In horizontal layout, switching to RTL flips label and input alignment automatically.',
   },
 
   Table: {

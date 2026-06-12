@@ -2,6 +2,7 @@
 import React, { forwardRef, useId, useMemo } from 'react';
 import styles from './Input.module.css';
 import { ZenUIBaseProps, ComponentSize } from '../../types';
+import { useLocale } from '../../LocaleProvider';
 
 /**
  * Input 组件的视觉变体
@@ -64,6 +65,8 @@ export interface InputProps
  * - 支持 prefix/suffix 和 addonBefore/addonAfter 两组扩展能力，覆盖常见业务场景。
  */
 const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
+  const { locale } = useLocale();
+
   const {
     variant = 'outline',
     size = 'md',
@@ -82,8 +85,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     disabled,
     readOnly,
     id: externalId,
+    placeholder,
     ...rest
   } = props;
+
+  // 使用 locale 中的默认 placeholder（如果未传入）
+  const finalPlaceholder = placeholder || locale.Input.placeholder;
 
   // 自动生成唯一 ID，用于 label 和 aria-describedby 的关联
   const autoId = useId();
@@ -140,6 +147,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
         readOnly={readOnly}
         aria-invalid={hasError}
         aria-describedby={describedBy}
+        placeholder={finalPlaceholder}
         {...rest}
       />
       {suffix && <span className={styles.inputSuffix}>{suffix}</span>}
