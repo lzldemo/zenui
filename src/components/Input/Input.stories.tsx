@@ -32,99 +32,162 @@ const meta: Meta<typeof Input> = {
 export default meta;
 type Story = StoryObj<typeof Input>;
 
-export const Default: Story = {
-  args: {
-    label: 'Label',
-    placeholder: 'Enter text...',
-  },
+// ========== 所有 story 使用内部组件，统一通过 useLocale 获取文本 ==========
+
+const VariantsInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+      <Input label={isZh ? '描边样式' : 'Outline'} placeholder="Outline variant" />
+      <Input label={isZh ? '填充样式' : 'Filled'} variant="filled" placeholder="Filled variant" />
+      <Input label={isZh ? '无边框' : 'Borderless'} variant="borderless" placeholder="Borderless variant" />
+    </div>
+  );
 };
 
 export const Variants: Story = {
-  render: () => (
+  render: () => <VariantsInner />,
+};
+
+const SizesInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-      <Input label="Outline" placeholder="Outline variant" />
-      <Input label="Filled" variant="filled" placeholder="Filled variant" />
-      <Input label="Borderless" variant="borderless" placeholder="Borderless variant" />
+      <Input label={isZh ? '小号' : 'Small'} size="sm" placeholder="Small size" />
+      <Input label={isZh ? '中号' : 'Medium'} size="md" placeholder="Medium size" />
+      <Input label={isZh ? '大号' : 'Large'} size="lg" placeholder="Large size" />
     </div>
-  ),
+  );
 };
 
 export const Sizes: Story = {
-  render: () => (
+  render: () => <SizesInner />,
+};
+
+const WithPrefixSuffixInner: React.FC = () => {
+  const { locale } = useLocale();
+  return (
     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-      <Input label="Small" size="sm" placeholder="Small size" />
-      <Input label="Medium" size="md" placeholder="Medium size" />
-      <Input label="Large" size="lg" placeholder="Large size" />
+      <Input
+        label={locale.code === 'zh-CN' ? '搜索框' : 'Search'}
+        placeholder={locale.code === 'zh-CN' ? '搜索内容...' : 'Search...'}
+        prefix={<SearchIcon aria-hidden="true" size={16} />}
+        suffix={<CloseIcon aria-label={locale.Input.clear} size={16} style={{ cursor: 'pointer' }} />}
+      />
+      <Input
+        label={locale.Input.labelPassword}
+        type="password"
+        placeholder={locale.code === 'zh-CN' ? '请输入密码' : 'Enter password'}
+        suffix={<EyeIcon aria-label={locale.Input.showPassword} size={16} style={{ cursor: 'pointer' }} />}
+      />
     </div>
-  ),
+  );
 };
 
 export const WithPrefixSuffix: Story = {
-  render: () => (
+  render: () => <WithPrefixSuffixInner />,
+};
+
+const WithAddonInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
       <Input
-        label="Search"
-        placeholder="Search..."
-        prefix={<SearchIcon aria-hidden="true" size={16} />}
-        suffix={<CloseIcon aria-label="Clear" size={16} style={{ cursor: 'pointer' }} />}
+        label={isZh ? '网站' : 'Website'}
+        addonBefore="https://"
+        addonAfter=".com"
+        placeholder={isZh ? '示例' : 'example'}
       />
       <Input
-        label="Password"
-        type="password"
-        placeholder="Enter password"
-        suffix={<EyeIcon aria-label="Show password" size={16} />}
+        label={isZh ? '金额' : 'Amount'}
+        addonBefore={isZh ? '¥' : '$'}
+        placeholder="0.00"
       />
     </div>
-  ),
+  );
 };
 
 export const WithAddon: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-      <Input label="Website" addonBefore="https://" addonAfter=".com" placeholder="example" />
-      <Input label="Amount" addonBefore="¥" placeholder="0.00" />
-    </div>
-  ),
+  render: () => <WithAddonInner />,
 };
 
-export const ErrorState: Story = {
-  render: () => (
+const ErrorStateInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
       <Input
-        label="Email"
+        label={isZh ? '邮箱' : 'Email'}
         type="email"
         defaultValue="invalid"
         error
-        errorMessage="Please enter a valid email address"
+        errorMessage={isZh ? '请输入有效的邮箱地址' : 'Please enter a valid email address'}
       />
-      <Input label="Username" errorMessage="Username is required" placeholder="Enter username" />
+      <Input
+        label={isZh ? '用户名' : 'Username'}
+        errorMessage={isZh ? '用户名为必填项' : 'Username is required'}
+        placeholder={isZh ? '请输入用户名' : 'Enter username'}
+      />
     </div>
-  ),
+  );
+};
+
+export const ErrorState: Story = {
+  render: () => <ErrorStateInner />,
+};
+
+const DisabledAndReadOnlyInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+      <Input label={isZh ? '禁用' : 'Disabled'} disabled defaultValue={isZh ? '无法编辑' : 'Cannot edit'} />
+      <Input label={isZh ? '只读' : 'Read Only'} readOnly defaultValue={isZh ? '只读内容' : 'Read only content'} />
+    </div>
+  );
 };
 
 export const DisabledAndReadOnly: Story = {
-  render: () => (
-    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-      <Input label="Disabled" disabled defaultValue="Cannot edit" />
-      <Input label="Read Only" readOnly defaultValue="Read only content" />
+  render: () => <DisabledAndReadOnlyInner />,
+};
+
+const HelperTextInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ maxWidth: '300px' }}>
+      <Input
+        label={isZh ? '邮箱' : 'Email'}
+        placeholder={isZh ? '请输入邮箱' : 'Enter your email'}
+        helperText={isZh ? '我们绝不会分享您的邮箱地址。' : 'We will never share your email.'}
+      />
     </div>
-  ),
+  );
 };
 
 export const HelperText: Story = {
-  args: {
-    label: 'Email',
-    placeholder: 'Enter your email',
-    helperText: 'We will never share your email.',
-  },
+  render: () => <HelperTextInner />,
+};
+
+const BlockInner: React.FC = () => {
+  const { locale } = useLocale();
+  const isZh = locale.code === 'zh-CN';
+  return (
+    <div style={{ maxWidth: '400px' }}>
+      <Input
+        label={isZh ? '全宽输入框' : 'Full Width'}
+        block
+        placeholder={isZh ? '此输入框占满整行宽度' : 'This input spans the full width'}
+      />
+    </div>
+  );
 };
 
 export const Block: Story = {
-  render: () => (
-    <div style={{ maxWidth: '400px' }}>
-      <Input label="Full Width" block placeholder="This input spans the full width" />
-    </div>
-  ),
+  render: () => <BlockInner />,
 };
 
 // ========== 国际化演示 ==========
@@ -182,7 +245,7 @@ const RTLDemoInner: React.FC = () => {
       <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
         {locale.code === 'zh-CN'
           ? '💡 提示：切换顶部工具栏的文本方向为 RTL，观察 prefix 图标跑到右侧，suffix 图标跑到左侧，addon 位置也互换。'
-          : '💡 Tip: Switch text direction to RTL in the top toolbar. The prefix icon moves to the right, the suffix icon moves to the left, and addon positions swap too.'}
+          : '💡 Tip: Switch text direction to RTL in the top toolbar. The prefix icon moves to the right and the suffix icon moves to the left, addon positions also swap.'}
       </p>
     </div>
   );
