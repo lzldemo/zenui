@@ -62,6 +62,11 @@ const ThemeProvider: React.FC<ThemeProviderProps> = ({ children, defaultMode = '
   const [mode, setMode] = useState<ThemeMode>(defaultMode);
   const styleElementId = 'zenui-theme-vars';
 
+  // 当外部 defaultMode 变化时同步更新内部 state（支持 Storybook 工具栏实时切换）
+  useEffect(() => {
+    setMode(defaultMode);
+  }, [defaultMode]);
+
   const toggleTheme = useCallback(() => {
     setMode((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
