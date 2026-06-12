@@ -1,0 +1,195 @@
+/* src/components/Input/Input.module.css */
+
+/* ========== 最外层容器 ========== */
+.inputWrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--zen-spacing-1);
+  width: 240px; /* 默认宽度 */
+}
+
+.inputWrapper--block {
+  display: flex;
+  width: 100%;
+}
+
+.inputWrapper--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== 标签 ========== */
+.inputLabel {
+  font-size: var(--zen-fontSize-sm);
+  font-weight: var(--zen-fontWeight-medium);
+  color: var(--zen-colors-text);
+  line-height: var(--zen-lineHeight-normal);
+}
+
+/* ========== 输入框内部容器 ========== */
+.inputInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ========== 输入框核心样式 ========== */
+.input {
+  width: 100%;
+  border: 1px solid var(--zen-colors-border);
+  border-radius: var(--zen-borderRadius-md);
+  font-size: var(--zen-fontSize-base);
+  line-height: var(--zen-lineHeight-normal);
+  color: var(--zen-colors-text);
+  background-color: var(--zen-colors-background);
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  font-family: inherit;
+}
+
+/* 占位符样式 */
+.input::placeholder {
+  color: var(--zen-colors-textDisabled);
+}
+
+/* 焦点态（所有变体通用） */
+.input:focus {
+  border-color: var(--zen-colors-primary);
+  box-shadow: 0 0 0 2px var(--zen-colors-primaryLight);
+}
+
+/* ========== 尺寸变体 ========== */
+.input--sm {
+  padding: var(--zen-spacing-1) var(--zen-spacing-2);
+  height: 32px;
+  font-size: var(--zen-fontSize-sm);
+}
+
+.input--md {
+  padding: var(--zen-spacing-2) var(--zen-spacing-3);
+  height: 40px;
+}
+
+.input--lg {
+  padding: var(--zen-spacing-3) var(--zen-spacing-4);
+  height: 48px;
+  font-size: var(--zen-fontSize-lg);
+}
+
+/* ========== 视觉变体 ========== */
+/* Outline（默认） */
+.input--outline {
+  background-color: var(--zen-colors-background);
+}
+
+/* Filled */
+.input--filled {
+  background-color: var(--zen-colors-backgroundSecondary);
+  border-color: transparent;
+}
+.input--filled:focus {
+  background-color: var(--zen-colors-background);
+  border-color: var(--zen-colors-primary);
+}
+
+/* Borderless */
+.input--borderless {
+  border-color: transparent;
+  border-radius: 0;
+  background-color: transparent;
+}
+.input--borderless:focus {
+  box-shadow: none;
+  border-bottom-color: var(--zen-colors-primary);
+}
+
+/* ========== 错误状态 ========== */
+.input--error {
+  border-color: var(--zen-colors-danger);
+}
+.input--error:focus {
+  border-color: var(--zen-colors-danger);
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2); /* 危险色半透明 */
+}
+
+/* ========== 前置/后置元素 ========== */
+.inputPrefix,
+.inputSuffix {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: var(--zen-colors-textSecondary);
+  font-size: var(--zen-fontSize-base);
+  z-index: 1;
+}
+
+.inputPrefix {
+  inset-inline-start: var(--zen-spacing-3);
+}
+
+.inputSuffix {
+  inset-inline-end: var(--zen-spacing-3);
+}
+
+/* 有前置/后置元素时，调整输入框的内边距（逻辑属性，RTL 自动翻转） */
+.input--hasPrefix {
+  padding-inline-start: calc(var(--zen-spacing-3) + 1.2em + var(--zen-spacing-1));
+}
+.input--hasSuffix {
+  padding-inline-end: calc(var(--zen-spacing-3) + 1.2em + var(--zen-spacing-1));
+}
+
+/* ========== 附加标签组 (addon) ========== */
+.inputGroup {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.inputAddon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--zen-spacing-3);
+  font-size: var(--zen-fontSize-sm);
+  color: var(--zen-colors-textSecondary);
+  background-color: var(--zen-colors-backgroundSecondary);
+  border: 1px solid var(--zen-colors-border);
+  white-space: nowrap;
+}
+
+/* 第一个 addon：行内末尾侧无边框、行内起始侧圆角（逻辑属性自动翻转） */
+.inputGroup .inputAddon:first-child {
+  border-inline-end: none;
+  border-radius: var(--zen-borderRadius-md) 0 0 var(--zen-borderRadius-md);
+}
+
+/* 最后一个 addon：行内起始侧无边框、行内末尾侧圆角 */
+.inputGroup .inputAddon:last-child {
+  border-inline-start: none;
+  border-radius: 0 var(--zen-borderRadius-md) var(--zen-borderRadius-md) 0;
+}
+
+/* 位于 addon 之间的 inputInner 需要调整内部 input 的圆角 */
+.inputGroup .inputInner {
+  flex: 1;
+}
+.inputGroup .input {
+  border-radius: 0;
+}
+
+/* ========== 提示信息 ========== */
+.inputError {
+  font-size: var(--zen-fontSize-xs);
+  color: var(--zen-colors-danger);
+  line-height: var(--zen-lineHeight-normal);
+  margin: 0;
+}
+
+.inputHelper {
+  font-size: var(--zen-fontSize-xs);
+  color: var(--zen-colors-textSecondary);
+  line-height: var(--zen-lineHeight-normal);
+  margin: 0;
+}

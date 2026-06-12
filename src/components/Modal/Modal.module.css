@@ -1,0 +1,128 @@
+/* src/components/Modal/Modal.module.css */
+
+/* ========== 根容器 ========== */
+.modalRoot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 动画初始状态 */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+/* 进入中 / 已进入 */
+.modalRoot--enter,
+.modalRoot--entered {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 退出中 */
+.modalRoot--exit {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ========== 遮罩层 ========== */
+.modalMask {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+
+  /* 遮罩独立的过渡效果 */
+  transition: background-color 0.2s ease;
+}
+
+/* ========== 对话框容器 ========== */
+.modalDialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 80px);
+  background-color: var(--zen-colors-background);
+  /* 逻辑属性圆角：RTL 时自动翻转行内侧圆角 */
+  border-start-start-radius: var(--zen-borderRadius-lg);
+  border-start-end-radius: var(--zen-borderRadius-lg);
+  border-end-start-radius: var(--zen-borderRadius-md);
+  border-end-end-radius: var(--zen-borderRadius-md);
+  box-shadow: var(--zen-shadow-lg);
+
+  /* 对话框自己的动画 */
+  transform: scale(0.95) translateY(-10px);
+  transition: transform 0.2s ease;
+}
+
+/* 进入中 / 已进入：放大并归位 */
+.modalRoot--enter .modalDialog,
+.modalRoot--entered .modalDialog {
+  transform: scale(1) translateY(0);
+}
+
+/* 退出中：缩小 */
+.modalRoot--exit .modalDialog {
+  transform: scale(0.95) translateY(-10px);
+}
+
+/* ========== 头部 ========== */
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--zen-spacing-4) var(--zen-spacing-6);
+  border-bottom: 1px solid var(--zen-colors-border);
+  flex-shrink: 0;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: var(--zen-fontSize-lg);
+  font-weight: var(--zen-fontWeight-semibold);
+  color: var(--zen-colors-text);
+  line-height: var(--zen-lineHeight-normal);
+}
+
+.modalCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--zen-borderRadius-base);
+  background: transparent;
+  color: var(--zen-colors-textSecondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modalCloseBtn:hover {
+  background-color: var(--zen-colors-backgroundSecondary);
+  color: var(--zen-colors-text);
+}
+
+/* ========== 内容 ========== */
+.modalBody {
+  padding: var(--zen-spacing-6);
+  overflow-y: auto;
+  flex: 1;
+  color: var(--zen-colors-text);
+  font-size: var(--zen-fontSize-base);
+  line-height: var(--zen-lineHeight-normal);
+}
+
+/* ========== 底部 ========== */
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--zen-spacing-3);
+  padding: var(--zen-spacing-3) var(--zen-spacing-6);
+  border-top: 1px solid var(--zen-colors-border);
+  flex-shrink: 0;
+}

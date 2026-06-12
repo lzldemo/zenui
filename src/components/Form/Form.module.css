@@ -1,0 +1,58 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zen-spacing-4);
+}
+
+.form--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.form--horizontal .formItem {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.form--horizontal .formItemLabel {
+  width: 120px;
+  flex-shrink: 0;
+  text-align: end; /* 逻辑属性：RTL 时自动翻转到 start */
+  padding-block-start: var(--zen-spacing-2);
+}
+
+.formItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zen-spacing-1);
+}
+
+.formItem--error .formItemLabel {
+  color: var(--zen-colors-danger);
+}
+
+.formItemLabel {
+  font-size: var(--zen-fontSize-sm);
+  font-weight: var(--zen-fontWeight-medium);
+  color: var(--zen-colors-text);
+  line-height: var(--zen-lineHeight-normal);
+}
+
+.formItemRequired {
+  color: var(--zen-colors-danger);
+}
+
+.formItemControl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zen-spacing-1);
+  flex: 1;
+}
+
+.formItemError {
+  font-size: var(--zen-fontSize-xs);
+  color: var(--zen-colors-danger);
+  line-height: var(--zen-lineHeight-normal);
+  margin: 0;
+}

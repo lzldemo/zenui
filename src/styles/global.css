@@ -1,0 +1,36 @@
+/* src/styles/global.css */
+/* 全局样式 & 主题变量挂载 */
+
+/* 1. 简单的 CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. 亮色主题（默认） */
+:root {
+  /* 通过 JS 动态注入，或直接写在这里。为了构建优化，我们将在入口处用 JS 注入，这里仅作占位说明 */
+  /* 例如： --zen-colors-primary: #3B82F6; */
+}
+
+/* 3. RTL 全局适配 */
+[dir='rtl'] {
+  /* 浏览器会自动处理某些原生元素的翻转 */
+  /* 对于自定义组件，我们已经使用逻辑属性，无需额外覆盖 */
+}
+
+/* 4. 无障碍隐藏类（屏幕阅读器可见，视觉隐藏） */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

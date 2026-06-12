@@ -1,0 +1,169 @@
+/* src/components/DatePicker/DatePicker.module.css */
+
+.datePicker {
+  display: inline-block;
+  position: relative;
+  width: 200px;
+}
+
+.suffixContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zen-spacing-1);
+}
+
+.clearIcon {
+  cursor: pointer;
+  color: var(--zen-colors-textSecondary);
+}
+.clearIcon:hover {
+  color: var(--zen-colors-text);
+}
+
+.calendarIcon {
+  cursor: pointer;
+  color: var(--zen-colors-textSecondary);
+}
+
+.popupContainer {
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.datePickerPanel {
+  width: 280px;
+  background-color: var(--zen-colors-background);
+  border: 1px solid var(--zen-colors-border);
+  border-radius: var(--zen-borderRadius-lg);
+  box-shadow: var(--zen-shadow-lg);
+  padding: var(--zen-spacing-3);
+  outline: none;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--zen-spacing-1) 0 var(--zen-spacing-3);
+}
+
+.panelTitle {
+  font-size: var(--zen-fontSize-base);
+  font-weight: var(--zen-fontWeight-semibold);
+  color: var(--zen-colors-text);
+}
+
+.monthBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--zen-borderRadius-base);
+  background-color: transparent;
+  color: var(--zen-colors-textSecondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.monthBtn:hover {
+  background-color: var(--zen-colors-backgroundSecondary);
+  color: var(--zen-colors-text);
+}
+
+.weekHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: var(--zen-spacing-1);
+}
+
+.weekDay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  font-size: var(--zen-fontSize-xs);
+  color: var(--zen-colors-textSecondary);
+  font-weight: var(--zen-fontWeight-medium);
+}
+
+.dayGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dayCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: var(--zen-borderRadius-base);
+  background-color: transparent;
+  cursor: pointer;
+  font-size: var(--zen-fontSize-sm);
+  font-family: inherit;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.dayCell:hover:not(.dayCell--disabled):not(.dayCell--selected) {
+  background-color: var(--zen-colors-backgroundSecondary);
+}
+
+.dayCell--currentMonth {
+  color: var(--zen-colors-text);
+}
+
+.dayCell--otherMonth {
+  color: var(--zen-colors-textDisabled);
+}
+
+.dayCell--today .dayNumber {
+  color: var(--zen-colors-primary);
+  font-weight: var(--zen-fontWeight-bold);
+}
+.dayCell--today::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--zen-colors-primary);
+}
+
+.dayCell--selected {
+  background-color: var(--zen-colors-primary) !important;
+}
+.dayCell--selected .dayNumber {
+  color: #ffffff;
+  font-weight: var(--zen-fontWeight-semibold);
+}
+.dayCell--selected.dayCell--today::after {
+  background-color: #ffffff;
+}
+
+.dayCell--disabled {
+  color: var(--zen-colors-textDisabled) !important;
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.dayNumber {
+  position: relative;
+  z-index: 1;
+}
