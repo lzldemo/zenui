@@ -64,5 +64,7 @@ export interface ZenUILocale {
     monthNames: string[];
     weekDayNames: string[];
     weekDayNamesShort: string[];
+    /** 日期显示格式函数 */
+    formatDisplay: (date: Date) => string;
   };
 }

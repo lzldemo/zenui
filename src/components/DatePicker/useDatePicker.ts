@@ -1,12 +1,14 @@
 // src/components/DatePicker/useDatePicker.ts
 import { useState, useCallback, useMemo } from 'react';
 import { getDaysInMonth, getFirstDayOfMonth, formatDate, parseDate, isSameDay } from './dateUtils';
+import { ZenUILocale } from '../../locales/types';
 
 export interface UseDatePickerOptions {
   value?: string;
   defaultValue?: string;
   onChange?: (dateStr: string) => void;
   disabledDate?: (date: Date) => boolean;
+  locale?: ZenUILocale;
 }
 
 export interface CalendarDay {
@@ -19,7 +21,7 @@ export interface CalendarDay {
 }
 
 export function useDatePicker(options: UseDatePickerOptions = {}) {
-  const { value, defaultValue, onChange, disabledDate } = options;
+  const { value, defaultValue, onChange, disabledDate, locale } = options;
 
   const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
     const initial = value || defaultValue;
@@ -104,6 +106,15 @@ export function useDatePicker(options: UseDatePickerOptions = {}) {
     setPanelMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
   }, []);
 
+  // 使用 locale 的 formatDisplay 函数格式化日期显示
+  const displayValue = useMemo(() => {
+    if (!currentValue) return '';
+    if (locale?.DatePicker?.formatDisplay) {
+      return locale.DatePicker.formatDisplay(currentValue);
+    }
+    return formatDate(currentValue);
+  }, [currentValue, locale]);
+
   return {
     calendarDays,
     panelMonth,
@@ -114,5 +125,6 @@ export function useDatePicker(options: UseDatePickerOptions = {}) {
     goToNextMonth,
     setPanelMonth,
     inputValue: currentValue ? formatDate(currentValue) : '',
+    displayValue,
   };
 }

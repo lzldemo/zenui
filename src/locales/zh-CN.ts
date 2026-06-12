@@ -62,6 +62,12 @@ const zhCN: ZenUILocale = {
     ],
     weekDayNames: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
     weekDayNamesShort: ['日', '一', '二', '三', '四', '五', '六'],
+    formatDisplay: (date: Date) => {
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      return `${year}年${month}月${day}日`;
+    },
   },
 };
 

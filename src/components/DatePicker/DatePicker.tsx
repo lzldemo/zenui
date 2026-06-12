@@ -38,8 +38,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const triggerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const { calendarDays, panelMonth, selectDate, goToPrevMonth, goToNextMonth, inputValue } =
-    useDatePicker({ value, defaultValue, onChange, disabledDate });
+  const { calendarDays, panelMonth, selectDate, goToPrevMonth, goToNextMonth, displayValue } =
+    useDatePicker({ value, defaultValue, onChange, disabledDate, locale });
 
   const closePanel = useCallback(() => {
     setOpen(false);
@@ -97,14 +97,14 @@ const DatePicker: React.FC<DatePickerProps> = ({
   return (
     <div ref={triggerRef} className={`${styles.datePicker} ${className || ''}`} style={style}>
       <Input
-        value={inputValue}
+        value={displayValue}
         placeholder={finalPlaceholder}
         readOnly
         disabled={disabled}
         onClick={() => !disabled && setOpen(true)}
         suffix={
           <span className={styles.suffixContainer}>
-            {allowClear && inputValue && !disabled && (
+            {allowClear && displayValue && !disabled && (
               <span
                 role="button"
                 aria-label={locale.DatePicker.clear}
