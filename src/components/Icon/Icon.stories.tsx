@@ -11,6 +11,7 @@ import {
   DeleteIcon,
   EyeIcon,
 } from './index';
+import { useLocale } from '../../LocaleProvider';
 
 const meta: Meta = {
   title: 'Components/Icon',
@@ -76,17 +77,23 @@ export const DifferentColors: StoryObj = {
 // ========== RTL 布局演示 ==========
 export const RTLDemo: StoryObj = {
   name: '🔤 RTL 布局',
-  render: () => (
-    <div style={{ display: 'flex', gap: '24px', flexDirection: 'column' }}>
-      <div style={{ display: 'flex', gap: '16px', alignItems: 'center', fontSize: '24px' }}>
-        <ArrowDownIcon aria-label="下拉箭头" size={24} />
-        <span style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-          ← 这个箭头在 RTL 下保持不变（纯视觉元素
-        </span>
+  render: () => {
+    const { locale } = useLocale();
+    const isZh = locale.code === 'zh-CN';
+    return (
+      <div style={{ display: 'flex', gap: '24px', flexDirection: 'column' }}>
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'center', fontSize: '24px' }}>
+          <ArrowDownIcon aria-label={isZh ? '下拉箭头' : 'Dropdown arrow'} size={24} />
+          <span style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+            ← {isZh ? '这个箭头在 RTL 下保持不变（纯视觉元素）' : 'this arrow stays the same in RTL (pure visual)'}
+          </span>
+        </div>
+        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+          {isZh
+            ? '💡 提示：Icon 使用 currentColor 继承颜色，本身不包含文本，无需国际化。但在 RTL 布局中，带有方向语义的上下文（如分页按钮中的箭头）会由父组件处理镜像。'
+            : '💡 Tip: Icons inherit color via currentColor and contain no text, so no i18n needed. However, directional context (e.g., arrow in pagination) is mirrored by parent components in RTL.'}
+        </p>
       </div>
-      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-        💡 提示：Icon 使用 currentColor 继承颜色，本身不包含文本，无需国际化。但在 RTL 布局中，带有方向语义的上下文（如分页按钮中的箭头）会由父组件处理镜像。
-      </p>
-    </div>
-  ),
+    );
+  },
 };

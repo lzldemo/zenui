@@ -3,6 +3,7 @@ import React from 'react';
 import { Form, type FormInstance } from './index';
 import { Input } from '../Input/index';
 import { Button } from '../Button/index';
+import { useLocale } from '../../LocaleProvider';
 
 const meta: Meta<typeof Form> = {
   title: 'Components/Form',
@@ -194,6 +195,8 @@ export const WithRef: Story = {
 export const I18nDemo: Story = {
   name: '🌍 国际化',
   render: () => {
+    const { locale } = useLocale();
+    const isZh = locale.code === 'zh-CN';
     const onFinish = (values: { name: string; email: string }) => {
       console.log('Form values:', values);
     };
@@ -206,32 +209,34 @@ export const I18nDemo: Story = {
         >
           <Form.Item
             name="name"
-            label="姓名"
+            label={isZh ? '姓名' : 'Name'}
             rules={[{ required: true }]}
           >
-            <Input placeholder="请输入姓名" />
+            <Input placeholder={isZh ? '请输入姓名' : 'Enter your name'} />
           </Form.Item>
 
           <Form.Item
             name="email"
-            label="邮箱"
+            label={isZh ? '邮箱' : 'Email'}
             rules={[
               { required: true },
               { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
             ]}
           >
-            <Input placeholder="请输入邮箱" />
+            <Input placeholder={isZh ? '请输入邮箱' : 'Enter your email'} />
           </Form.Item>
 
           <Form.Item name="submit">
             <div style={{ display: 'flex', gap: 12 }}>
-              <Button type="submit">提交</Button>
-              <Button type="button" variant="outline">重置</Button>
+              <Button type="submit">{isZh ? '提交' : 'Submit'}</Button>
+              <Button type="button" variant="outline">{isZh ? '重置' : 'Reset'}</Button>
             </div>
           </Form.Item>
         </Form>
         <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)', marginTop: 16 }}>
-          💡 提示：不填任何内容直接点提交，观察错误提示的中英文变化。
+          {isZh
+            ? '💡 提示：不填任何内容直接点提交，观察错误提示的中英文变化。'
+            : '💡 Tip: Submit without filling in, then switch language to see error messages change.'}
         </p>
       </div>
     );
@@ -242,6 +247,8 @@ export const I18nDemo: Story = {
 export const RTLDemo: Story = {
   name: '🔤 RTL 布局',
   render: () => {
+    const { locale } = useLocale();
+    const isZh = locale.code === 'zh-CN';
     const onFinish = (values: { name: string; email: string }) => {
       console.log('Form values:', values);
     };
@@ -255,21 +262,23 @@ export const RTLDemo: Story = {
         >
           <Form.Item
             name="name"
-            label="姓名"
+            label={isZh ? '姓名' : 'Name'}
             rules={[{ required: true }]}
           >
-            <Input placeholder="请输入姓名" />
+            <Input placeholder={isZh ? '请输入姓名' : 'Enter your name'} />
           </Form.Item>
           <Form.Item
             name="email"
-            label="邮箱"
+            label={isZh ? '邮箱' : 'Email'}
             rules={[{ required: true }]}
           >
-            <Input placeholder="请输入邮箱" />
+            <Input placeholder={isZh ? '请输入邮箱' : 'Enter your email'} />
           </Form.Item>
         </Form>
         <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)', marginTop: 16 }}>
-          💡 提示：horizontal 布局下，切换 RTL 后 label 与输入框对齐方式自动翻转（text-align: end）。
+          {isZh
+            ? '💡 提示：horizontal 布局下，切换 RTL 后 label 与输入框对齐方式自动翻转。'
+            : '💡 Tip: Switch to RTL, see the label and input alignment flip.'}
         </p>
       </div>
     );

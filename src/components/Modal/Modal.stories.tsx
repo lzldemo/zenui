@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
 import { Modal } from './index';
 import { Button } from '../Button/index';
+import { useLocale } from '../../LocaleProvider';
 
 const meta: Meta<typeof Modal> = {
   title: 'Components/Modal',
@@ -134,23 +135,27 @@ export const CustomWidth: Story = {
 export const I18nDemo: Story = {
   name: '🌍 国际化',
   render: () => {
+    const { locale } = useLocale();
+    const isZh = locale.code === 'zh-CN';
     const [open, setOpen] = useState(false);
     return (
       <div>
-        <Button onClick={() => setOpen(true)}>打开对话框</Button>
+        <Button onClick={() => setOpen(true)}>{isZh ? '打开对话框' : 'Open dialog'}</Button>
         <Modal
           open={open}
           onClose={() => setOpen(false)}
-          title="国际化演示"
+          title={isZh ? '国际化演示' : 'I18n demo'}
           footer={
             <>
-              <Button variant="outline" onClick={() => setOpen(false)}>取消</Button>
-              <Button onClick={() => setOpen(false)}>确认</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                {isZh ? '取消' : 'Cancel'}
+              </Button>
+              <Button onClick={() => setOpen(false)}>{isZh ? '确认' : 'Confirm'}</Button>
             </>
           }
         >
-          <p>这个对话框的关闭按钮使用了语言包中的文本。</p>
-          <p>切换语言后，用屏幕阅读器检查关闭按钮的标签。</p>
+          <p>{isZh ? '这个对话框的关闭按钮使用了语言包中的文本。' : 'The close button of this dialog uses text from the locale.'}</p>
+          <p>{isZh ? '切换语言后，用屏幕阅读器检查关闭按钮的标签。' : 'Switch language and use a screen reader to check the close button label.'}</p>
         </Modal>
       </div>
     );
@@ -161,26 +166,30 @@ export const I18nDemo: Story = {
 export const RTLDemo: Story = {
   name: '🔤 RTL 布局',
   render: () => {
+    const { locale } = useLocale();
+    const isZh = locale.code === 'zh-CN';
     const [open, setOpen] = useState(false);
     return (
       <div>
-        <Button onClick={() => setOpen(true)}>打开对话框</Button>
+        <Button onClick={() => setOpen(true)}>{isZh ? '打开对话框' : 'Open dialog'}</Button>
         <Modal
           open={open}
           onClose={() => setOpen(false)}
-          title="RTL 布局演示"
+          title={isZh ? 'RTL 布局演示' : 'RTL layout demo'}
           footer={
             <>
-              <Button variant="outline" onClick={() => setOpen(false)}>取消</Button>
-              <Button onClick={() => setOpen(false)}>确认</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                {isZh ? '取消' : 'Cancel'}
+              </Button>
+              <Button onClick={() => setOpen(false)}>{isZh ? '确认' : 'Confirm'}</Button>
             </>
           }
         >
-          <p>切换 RTL 后观察：</p>
+          <p>{isZh ? '切换 RTL 后观察：' : 'After switching to RTL, observe:'}</p>
           <ul>
-            <li>关闭按钮位置（通过 inset-inline-end 自动翻转）</li>
-            <li>对话框内文字的对齐方向</li>
-            <li>底部按钮顺序的视觉方向</li>
+            <li>{isZh ? '关闭按钮从右上角移到左上角（通过 CSS inset-inline-end）' : 'Close button moves from the right to the left (via CSS inset-inline-end)'}</li>
+            <li>{isZh ? '对话框内文字的对齐方向' : 'Text direction within the dialog'}</li>
+            <li>{isZh ? '底部按钮顺序的视觉方向' : 'Visual order of footer buttons'}</li>
           </ul>
         </Modal>
       </div>

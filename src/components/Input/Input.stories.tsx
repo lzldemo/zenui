@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Input } from './index';
 import { SearchIcon, CloseIcon, EyeIcon } from '../Icon/index';
+import { useLocale } from '../../LocaleProvider';
 
 const meta: Meta<typeof Input> = {
   title: 'Components/Input',
@@ -128,53 +129,65 @@ export const Block: Story = {
 // ========== 国际化演示 ==========
 export const I18nDemo: Story = {
   name: '🌍 国际化',
-  render: () => (
-    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
-      <Input
-        label="搜索框（带清空按钮）"
-        defaultValue="可清空的内容"
-        prefix={<SearchIcon aria-hidden="true" size={16} />}
-        suffix={
-          <CloseIcon
-            aria-label="Clear"
-            size={16}
-            style={{ cursor: 'pointer' }}
-          />
-        }
-      />
-      <Input
-        label="密码框"
-        type="password"
-        defaultValue="password123"
-        suffix={<EyeIcon aria-label="Show password" size={16} style={{ cursor: 'pointer' }} />}
-      />
-      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-        💡 提示：切换语言后，使用屏幕阅读器检查清空按钮和密码切换按钮的 aria-label。
-      </p>
-    </div>
-  ),
+  render: () => {
+    const { locale } = useLocale();
+    const isZh = locale.code === 'zh-CN';
+    return (
+      <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+        <Input
+          label={isZh ? '搜索框（带清空按钮）' : 'Search box (with clear)'}
+          defaultValue={isZh ? '可清空的内容' : 'Clearable content'}
+          prefix={<SearchIcon aria-hidden="true" size={16} />}
+          suffix={
+            <CloseIcon
+              aria-label={isZh ? '清空' : 'Clear'}
+              size={16}
+              style={{ cursor: 'pointer' }}
+            />
+          }
+        />
+        <Input
+          label={isZh ? '密码框' : 'Password'}
+          type="password"
+          defaultValue="password123"
+          suffix={<EyeIcon aria-label={isZh ? '显示密码' : 'Show password'} size={16} style={{ cursor: 'pointer' }} />}
+        />
+        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+          {isZh
+            ? '💡 提示：切换语言后，使用屏幕阅读器检查清空按钮和密码切换按钮的 aria-label。'
+            : '💡 Tip: Switch language, then use a screen reader to check aria-labels of clear and password-toggle buttons.'}
+        </p>
+      </div>
+    );
+  },
 };
 
 // ========== RTL 布局演示 ==========
 export const RTLDemo: Story = {
   name: '🔤 RTL 布局',
-  render: () => (
-    <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
-      <Input
-        label="带前后图标"
-        placeholder="请输入关键词"
-        prefix={<SearchIcon aria-hidden="true" size={16} />}
-        suffix={<CloseIcon aria-label="Clear" size={16} style={{ cursor: 'pointer' }} />}
-      />
-      <Input
-        label="网址（带 addon）"
-        addonBefore="https://"
-        addonAfter=".com"
-        placeholder="your-site"
-      />
-      <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
-        💡 提示：切换 RTL 后，搜索图标跑到右侧，清空按钮跑到左侧。addon 的 https:// 和 .com 也互换位置（CSS 逻辑属性 inset-inline-start/end 自动翻转）。
-      </p>
-    </div>
-  ),
+  render: () => {
+    const { locale } = useLocale();
+    const isZh = locale.code === 'zh-CN';
+    return (
+      <div style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>
+        <Input
+          label={isZh ? '带前后图标' : 'With prefix & suffix icons'}
+          placeholder={isZh ? '请输入关键词' : 'Enter keywords'}
+          prefix={<SearchIcon aria-hidden="true" size={16} />}
+          suffix={<CloseIcon aria-label={isZh ? '清空' : 'Clear'} size={16} style={{ cursor: 'pointer' }} />}
+        />
+        <Input
+          label={isZh ? '网址（带 addon）' : 'URL (with addon)'}
+          addonBefore="https://"
+          addonAfter=".com"
+          placeholder={isZh ? '你的网站' : 'your-site'}
+        />
+        <p style={{ fontSize: '14px', color: 'var(--zen-colors-textSecondary)' }}>
+          {isZh
+            ? '💡 提示：切换 RTL 后，搜索图标跑到右侧，清空按钮跑到左侧。addon 的位置也互换。'
+            : '💡 Tip: Switch to RTL, the search icon moves to the right and clear button to the left. Addon positions swap too.'}
+        </p>
+      </div>
+    );
+  },
 };
