@@ -207,7 +207,7 @@ export const I18nDemo: Story = {
           <Form.Item
             name="name"
             label="姓名"
-            rules={[{ required: true, message: '此项为必填' }]}
+            rules={[{ required: true }]}
           >
             <Input placeholder="请输入姓名" />
           </Form.Item>
@@ -216,8 +216,8 @@ export const I18nDemo: Story = {
             name="email"
             label="邮箱"
             rules={[
-              { required: true, message: '此项为必填' },
-              { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: '请输入有效的邮箱' },
+              { required: true },
+              { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
             ]}
           >
             <Input placeholder="请输入邮箱" />

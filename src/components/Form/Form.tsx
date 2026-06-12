@@ -1,9 +1,10 @@
-import React, { forwardRef, useImperativeHandle } from 'react';
+import React, { forwardRef, useImperativeHandle, useEffect } from 'react';
 import { FormContext, FormContextValue, FormRule } from './FormContext';
 import { useForm } from './useForm';
 import FormItem from './FormItem';
 import styles from './Form.module.css';
 import { useLocale } from '../../LocaleProvider';
+import { validateField } from './validate';
 
 export interface FormProps<T extends Record<string, any> = Record<string, any>> {
   initialValues?: Partial<T>;
@@ -46,7 +47,13 @@ function FormInner<T extends Record<string, any>>(
     resetFields,
     validateFields,
     setSubmitting,
+    revalidateAll,
   } = useForm<T>(initialValues, locale);
+
+  // 当 locale 变化时，重新验证所有已 touched 的字段，更新错误消息
+  useEffect(() => {
+    revalidateAll();
+  }, [locale, revalidateAll]);
 
   useImperativeHandle(ref, () => ({
     getFieldsValue,

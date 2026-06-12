@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useMemo } from 'react';
 import { FormState, FieldState, FormRule } from './FormContext';
 import { validateField, validateAllFields } from './validate';
 import { ZenUILocale } from '../../locales/types';
@@ -11,6 +11,10 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
   });
 
   const rulesMap = useRef<Map<keyof T, FormRule[]>>(new Map());
+  const localeRef = useRef(locale);
+
+  // 保持 locale 最新
+  localeRef.current = locale;
 
   const initialValuesRef = useRef<Partial<T>>(initialValues || {});
 
@@ -175,6 +179,26 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
     }));
   }, []);
 
+  // 当 locale 变化时重新验证所有已 touched 的字段
+  const revalidateAll = useCallback(() => {
+    setFormState((prev) => {
+      const newFields = { ...prev.fields };
+      for (const [name, field] of Object.entries(prev.fields)) {
+        const fieldState = field as FieldState;
+        if (fieldState.touched) {
+          const rules = rulesMap.current.get(name as keyof T) || [];
+          const formValues = getCurrentFormValues(prev);
+          const error = validateField(fieldState.value, rules, formValues, localeRef.current);
+          newFields[name as keyof T] = {
+            ...fieldState,
+            error,
+          };
+        }
+      }
+      return { ...prev, fields: newFields };
+    });
+  }, [getCurrentFormValues]);
+
   return {
     formState,
     registerField,
@@ -186,5 +210,6 @@ export function useForm<T extends Record<string, any>>(initialValues?: Partial<T
     resetFields,
     validateFields,
     setSubmitting,
+    revalidateAll,
   };
 }
